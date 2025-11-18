@@ -17,7 +17,7 @@ builder.Services.AddSingleton<ICarAPISettings>(sp =>
     sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<CarAPISettings>>().Value);
 
 builder.Services.AddSingleton<SyncWorkJobService>();
-builder.Services.AddHostedService<SyncWorkJobService>();
+builder.Services.AddHostedService(provider => provider.GetRequiredService<SyncWorkJobService>());
 
 var app = builder.Build();
 

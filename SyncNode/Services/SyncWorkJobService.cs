@@ -8,7 +8,8 @@ namespace SyncNode.Services
 {
     public class SyncWorkJobService : IHostedService
     {
-        private readonly ConcurrentDictionary<Guid, SyncEntity> documents = new ConcurrentDictionary<Guid, SyncEntity>();
+        private readonly ConcurrentDictionary<Guid, SyncEntity> 
+            documents = new ConcurrentDictionary<Guid, SyncEntity>();
         private readonly ICarAPISettings _settings;
         
         private Timer _timer;
@@ -42,6 +43,7 @@ namespace SyncNode.Services
 
         private void DoSendWork(object state)
         {
+            if(documents == null) { return; }
             foreach (var doc in documents)
             {
                 SyncEntity entity = null;
@@ -51,7 +53,7 @@ namespace SyncNode.Services
                     var receivers = _settings.Hosts.Where(x => !x.Contains(entity.Origin));
                     foreach (var receiver in receivers)
                     {
-                        var url = $"{receiver}/{entity.ObjectType}/sync";
+                        var url = $"{receiver}/api/{entity.ObjectType}/sync";
 
                         try
                         {
